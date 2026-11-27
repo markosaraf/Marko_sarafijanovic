@@ -605,7 +605,7 @@ export default function Home() {
                 variants={fadeInUp}
                 data-design="pale"
                 transition={{ type: "spring", stiffness: 300 }}
-                className={`${projectStyles.interestHover} ${interest.title === 'Tesla Vehicles' || interest.title === 'Full Self-Driving' ? typography.text : ''} relative rounded-2xl overflow-hidden bg-white/80 border border-slate-200/80 shadow-lg shadow-slate-200/50 p-5 md:p-6 cursor-pointer group ${
+                className={`${projectStyles.interestHover} ${['Tesla Vehicles', 'Full Self-Driving', 'Safety Statistics', 'Tech Design', 'Innovation'].includes(interest.title) ? typography.text : ''} relative rounded-2xl overflow-hidden bg-white/80 border border-slate-200/80 shadow-lg shadow-slate-200/50 p-5 md:p-6 cursor-pointer group ${
                   index === 0 ? 'md:col-span-2 md:row-span-1' : ''
                 }`}
               >
