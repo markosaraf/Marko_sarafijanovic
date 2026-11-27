@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import CybercabVehicleIcon from './vehicle-icon'
 import { QuizletGravityCard, SwarmInterestCard } from './project-cards'
 import projectStyles from './project-cards.module.css'
+import typography from './typography.module.css'
 import { motion, AnimatePresence } from 'framer-motion'
 import { 
   Car, 
@@ -475,7 +476,7 @@ export default function Home() {
 
         <a
           href="/cybercab-autoshow-zurich"
-          className="cybercab-home-link group relative mb-8 flex flex-col gap-6 overflow-hidden rounded-3xl border border-[#DCA842]/50 bg-[#111111] p-7 text-white shadow-xl shadow-[#DCA842]/10 transition-shadow hover:shadow-[#DCA842]/25 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#DCA842] sm:flex-row sm:items-center sm:justify-between md:p-9"
+          className={`${typography.text} cybercab-home-link group relative mb-8 flex flex-col gap-6 overflow-hidden rounded-3xl border border-[#DCA842]/50 bg-[#111111] p-7 text-white shadow-xl shadow-[#DCA842]/10 transition-shadow hover:shadow-[#DCA842]/25 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#DCA842] sm:flex-row sm:items-center sm:justify-between md:p-9`}
         >
           <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-32 h-80 w-80 rounded-full bg-[#DCA842]/15 blur-3xl" />
           <div className="relative">
@@ -588,7 +589,7 @@ export default function Home() {
                 variants={fadeInUp}
                 data-design="gold"
                 transition={{ type: "spring", stiffness: 300 }}
-                className={`${projectStyles.interestHover} relative rounded-2xl overflow-hidden bg-white/80 border border-slate-200/80 shadow-lg shadow-slate-200/50 p-5 md:p-6 cursor-pointer group ${
+                className={`${projectStyles.interestHover} ${interest.title === 'Tesla Vehicles' || interest.title === 'Full Self-Driving' ? typography.text : ''} relative rounded-2xl overflow-hidden bg-white/80 border border-slate-200/80 shadow-lg shadow-slate-200/50 p-5 md:p-6 cursor-pointer group ${
                   index === 0 ? 'md:col-span-2 md:row-span-1' : ''
                 }`}
               >

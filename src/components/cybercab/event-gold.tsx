@@ -1,10 +1,11 @@
 import Gallery from './gallery'
+import typography from './typography.module.css'
 import Link from 'next/link'
 import { ArrowLeft, ArrowUpRight, CalendarDays, MapPin } from 'lucide-react'
 
 export default function CybercabPage() {
   return (
-    <main className="gold-event min-h-screen bg-[#111111] text-[#f7f3e9] selection:bg-[#DCA842] selection:text-[#111111]">
+    <main className={`${typography.text} gold-event min-h-screen bg-[#111111] text-[#f7f3e9] selection:bg-[#DCA842] selection:text-[#111111]`}>
       <div className="mx-auto max-w-6xl px-6 py-5 md:px-10">
         <nav className="event-corner-nav flex items-center justify-between gap-4 text-sm">
           <Link href="/" className="flex items-center gap-2 text-white/70 transition-colors hover:text-[#DCA842]"><ArrowLeft size={18} /> Back to home</Link>

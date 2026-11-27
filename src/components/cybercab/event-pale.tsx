@@ -1,21 +1,20 @@
 import Gallery from './gallery'
+import typography from './typography.module.css'
 import Link from 'next/link'
 import { ArrowLeft, ArrowUpRight, CalendarDays, MapPin, ChevronRight } from 'lucide-react'
 
 
 export default function RobotaxiPreview() {
   return (
-    <main className="robotaxi-comparison">
+    <main className={`${typography.text} robotaxi-comparison`}>
       <style>{`
-        @font-face {font-family: RobotaxiText;src:url('/cybercab/artwork/UniversalSans-Text-Regular-430.ttf') format('truetype');font-display:swap;}
-        @font-face {font-family: RobotaxiDisplay;src:url('/cybercab/artwork/UniversalSans-Display-Medium-540.ttf') format('truetype');font-weight:500;font-display:swap;}
-        .robotaxi-comparison {min-height:100vh;background:#e5e5e7;color:#171819;font-family:RobotaxiText,Arial,sans-serif;padding:20px 24px;}
+        .robotaxi-comparison {min-height:100vh;background:#e5e5e7;color:#171819;padding:20px 24px;}
         .robotaxi-shell {max-width:1120px;margin:auto;}
         .robotaxi-nav {display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 0 24px;width:calc(100vw - 48px);margin-left:calc(50% - 50vw + 24px);font-size:14px;color:#595b5e;}
         .robotaxi-nav a {display:flex;align-items:center;gap:8px;}
         .robotaxi-hero {background:#171819;border-radius:14px;padding:20px 30px;color:#f4f4f4;display:grid;grid-template-columns:1fr 225px;gap:12px 28px;align-items:center;}
         .robotaxi-eyebrow {font-size:13px;letter-spacing:.08em;color:#ddce94;margin:0 0 24px;}
-        .robotaxi-hero h1 {font-family:RobotaxiDisplay,Arial,sans-serif;font-weight:500;font-size:56px;line-height:1.12;letter-spacing:-2px;margin:0;}
+        .robotaxi-hero h1 {font-family:inherit;font-weight:500;font-size:56px;line-height:1.12;letter-spacing:-2px;margin:0;}
         .robotaxi-hero h1 span {display:block;color:#e5d79e;font-size:34px;letter-spacing:-1px;margin-top:12px;}
         .robotaxi-intro {grid-column:1/-1;color:#aaaeb1;font-size:16px;line-height:1.7;margin:0;max-width:400px;}
         .robotaxi-wordmark {width:225px;height:80px;object-fit:contain;margin:0;}
@@ -38,7 +37,7 @@ export default function RobotaxiPreview() {
         .robotaxi-detail small {display:block;font-size:12px;color:#b7b8ba;margin-bottom:2px;}
         .robotaxi-detail p {font-size:13px;margin:0;}
         .robotaxi-journal {margin-top:48px;}
-        .robotaxi-journal h2 {font-family:RobotaxiDisplay,Arial,sans-serif;font-weight:500;font-size:26px;margin:0 0 10px;}
+        .robotaxi-journal h2 {font-family:inherit;font-weight:500;font-size:26px;margin:0 0 10px;}
         .robotaxi-journal p {color:#626467;font-size:15px;line-height:1.6;margin:0;}
         .robotaxi-event {display:flex;align-items:center;gap:16px;margin-top:28px;border-radius:12px;background:#f6f6f6;padding:22px 26px;transition:background .2s;}
         .robotaxi-event:hover {background:white;}

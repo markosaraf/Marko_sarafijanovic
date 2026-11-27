@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import CybercabVehicleIcon from './vehicle-icon'
 import { QuizletGravityCard, SwarmInterestCard } from './project-cards'
 import projectStyles from './project-cards.module.css'
+import typography from './typography.module.css'
 import { motion, AnimatePresence } from 'framer-motion'
 import { 
   Car, 
@@ -493,7 +494,7 @@ export default function Home() {
 
         <a
           href="/cybercab-autoshow-zurich"
-          className="cybercab-home-link group relative mb-8 flex flex-col gap-6 overflow-hidden rounded-3xl border border-[#e5d79e]/50 bg-[#111111] p-7 text-white shadow-xl shadow-[#e5d79e]/10 transition-shadow hover:shadow-[#e5d79e]/25 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e5d79e] sm:flex-row sm:items-center sm:justify-between md:p-9"
+          className={`${typography.text} cybercab-home-link group relative mb-8 flex flex-col gap-6 overflow-hidden rounded-3xl border border-[#e5d79e]/50 bg-[#111111] p-7 text-white shadow-xl shadow-[#e5d79e]/10 transition-shadow hover:shadow-[#e5d79e]/25 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e5d79e] sm:flex-row sm:items-center sm:justify-between md:p-9`}
         >
 
           <div className="relative">
@@ -605,7 +606,7 @@ export default function Home() {
                 variants={fadeInUp}
                 data-design="pale"
                 transition={{ type: "spring", stiffness: 300 }}
-                className={`${projectStyles.interestHover} relative rounded-2xl overflow-hidden bg-white/80 border border-slate-200/80 shadow-lg shadow-slate-200/50 p-5 md:p-6 cursor-pointer group ${
+                className={`${projectStyles.interestHover} ${interest.title === 'Tesla Vehicles' || interest.title === 'Full Self-Driving' ? typography.text : ''} relative rounded-2xl overflow-hidden bg-white/80 border border-slate-200/80 shadow-lg shadow-slate-200/50 p-5 md:p-6 cursor-pointer group ${
                   index === 0 ? 'md:col-span-2 md:row-span-1' : ''
                 }`}
               >
