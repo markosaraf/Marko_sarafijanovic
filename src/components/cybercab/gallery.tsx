@@ -13,7 +13,7 @@ const baseAssets = [
  ['cybercab_back_both_doors_open.png','Doors open'],
  ['coin_spritesheet.png','Robotaxi coins'],
  ['robotaxi_logo.png','Robotaxi — white'],
- ['robotaxi-gold-logo.png','Robotaxi — champagne'],
+ ['robotaxi-gold-logo.svg','Robotaxi — champagne'],
  ['tips_cybercab_door.png','Door detail'],
  ['cybercab_obstruction_left_door.svg','Door clearance'],
  ['tips_trunk_storage_cybercab.png','Boot space'],

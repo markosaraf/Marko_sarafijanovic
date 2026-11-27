@@ -63,7 +63,7 @@ export default function RobotaxiPreview() {
         <nav className="robotaxi-nav"><Link href="/"><ArrowLeft size={18}/>Back to home</Link><span>Marko Sarafijanovic</span></nav>
         <header className="robotaxi-hero">
           <div><h1>Cybercab<span>@ Auto Zürich</span></h1></div>
-          <div><img className="robotaxi-wordmark" src="/cybercab/artwork/robotaxi-gold-logo.png" alt="Robotaxi" width="348" height="123" /></div>
+          <div><img className="robotaxi-wordmark" src="/cybercab/artwork/robotaxi-gold-logo.svg" alt="Robotaxi" width="348" height="123" /></div>
         <p className="robotaxi-intro">Up close with Tesla’s Cybercab at Auto Zürich.</p>
         <div className="robotaxi-details">
           <div className="robotaxi-detail"><CalendarDays size={22}/><div><small>Date</small><p>5–8 November 2026</p></div></div>

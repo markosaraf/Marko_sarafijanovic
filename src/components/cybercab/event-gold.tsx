@@ -33,7 +33,7 @@ export default function CybercabPage() {
           }
         `}</style>
         <header className="compact-gold-hero">
-          <div aria-hidden="true" className="cybercab-hero-logo pointer-events-none bg-[#DCA842]" style={{ maskImage: "url(/cybercab/robotaxi-logo.png)", maskSize: "contain", maskPosition: "center", maskRepeat: "no-repeat", WebkitMaskImage: "url(/cybercab/robotaxi-logo.png)", WebkitMaskSize: "contain", WebkitMaskPosition: "center", WebkitMaskRepeat: "no-repeat" }} />
+          <img src="/cybercab/artwork/robotaxi-gold-logo.svg" alt="" aria-hidden="true" className="cybercab-hero-logo pointer-events-none object-contain" width="2400" height="813" />
           <h1 className="relative text-5xl font-semibold leading-[1.08] tracking-tight sm:text-7xl md:text-8xl">Cybercab<span className="mt-2 block text-[#DCA842] text-3xl sm:text-5xl md:text-6xl">@ Auto Zürich</span></h1>
           <p className="mt-4 text-base leading-relaxed text-white/60">Up close with Tesla’s Cybercab at Auto Zürich.</p>
           <div className="event-details mt-4 flex flex-wrap gap-x-8 gap-y-2 text-sm text-white/75">

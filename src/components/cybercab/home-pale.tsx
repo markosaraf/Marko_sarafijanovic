@@ -499,7 +499,7 @@ export default function Home() {
 
           <div className="relative">
             <span className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#e5d79e]">
-              <span aria-label="Robotaxi" role="img" className="mr-2 inline-block h-8 w-24 shrink-0 bg-[#e5d79e]" style={{ maskImage: 'url(/cybercab/robotaxi-logo.png)', maskSize: 'contain', maskPosition: 'center', maskRepeat: 'no-repeat', WebkitMaskImage: 'url(/cybercab/robotaxi-logo.png)', WebkitMaskSize: 'contain', WebkitMaskPosition: 'center', WebkitMaskRepeat: 'no-repeat' }} />
+              <img src="/cybercab/artwork/robotaxi-gold-logo.svg" alt="Robotaxi" className="mr-2 inline-block h-8 w-24 shrink-0 object-contain" width="2400" height="813" />
               CYBERCAB TOUR
             </span>
             <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Cybercab <span className="text-[#e5d79e]">@ Auto Zürich</span></h2>
