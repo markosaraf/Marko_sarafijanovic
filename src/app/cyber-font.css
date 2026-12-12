@@ -1,0 +1,39 @@
+/* Site-wide Cyber typography, enabled by data-site-font="cyber" in layout.tsx.
+ * Remove that attribute to restore the previous typography immediately.
+ * All original font files, @font-face rules and component styles are retained.
+ * Previous body: 'Universal Sans Text', Arial, sans-serif;
+ * Previous headings: 'Plaid CERN', 'Universal Sans Text', Arial, sans-serif;
+ * Previous code: var(--font-geist-mono);
+ * Cybercab sections already used 'Blender TSL'; the studio used SwarmHome.
+ */
+@font-face {
+  font-family: 'Blender TSL';
+  src: url('/fonts/blender-tsl/Blender-TSL-Book.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Blender TSL';
+  src: url('/fonts/blender-tsl/Blender-TSL-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Blender TSL';
+  src: url('/fonts/blender-tsl/Blender-TSL-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Override component font declarations, including form controls and headings,
+ * without changing any existing sizes, weights, spacing or colours. */
+html[data-site-font='cyber'],
+html[data-site-font='cyber'] body,
+html[data-site-font='cyber'] body * {
+  font-family: 'Blender TSL', Arial, sans-serif !important;
+}
