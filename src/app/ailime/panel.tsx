@@ -2,7 +2,7 @@
 
 import { Localized } from '@/components/language'
 import { useEffect, useState } from 'react'
-import { defaultSimulatorId, simulatorOrDefault, simulators } from '@/lib/fsd-simulators'
+import { defaultSimulatorId, simulatorOrDefault, simulatorStart, simulators } from '@/lib/fsd-simulators'
 import styles from './panel.module.css'
 export default function AdminPanel() {
   const [authenticated, setAuthenticated] = useState(false)
@@ -12,6 +12,7 @@ export default function AdminPanel() {
   const [message, setMessage] = useState('')
   const [simulatorId, setSimulatorId] = useState(defaultSimulatorId)
   const [savedSimulatorId, setSavedSimulatorId] = useState(defaultSimulatorId)
+  const [showSimulatorSettings, setShowSimulatorSettings] = useState(false)
   function receive(data: { authenticated?: boolean; enabled?: boolean; simulatorId?: string }) {
     setAuthenticated(!!data.authenticated)
     if (typeof data.enabled === 'boolean') setEnabled(data.enabled)
@@ -31,7 +32,7 @@ export default function AdminPanel() {
       if (!response.ok) throw new Error(data.error || 'Unable to save.')
       receive(data); setPassword('')
       if (action === 'toggle') setMessage(data.enabled ? 'User counter is visible.' : 'User counter is hidden.')
-      if (action === 'simulator') setMessage('Simulator saved. Visitors opening /fsd will load this version at Tobelhof in Adliswil.')
+      if (action === 'simulator') setMessage('Simulator saved. Visitors opening /fsd will load this version.')
     } catch (error) { setMessage(error instanceof Error ? error.message : 'Unable to save.') }
     finally { setBusy(false) }
   }
@@ -49,8 +50,15 @@ export default function AdminPanel() {
         </select>
         <button disabled={busy || simulatorId === savedSimulatorId}>Save simulator</button>
       </form>
+      <p>Start location: {simulatorStart(simulatorId).label}</p>
       <p><a href="/fsd" target="_blank" rel="noopener noreferrer">Open simulator</a> · <a href={`${simulatorOrDefault(savedSimulatorId).url}/ailime`} target="_blank" rel="noopener noreferrer">Simulator settings</a></p>
       <p>Simulator settings retain the existing controls for traffic, vehicles, buildings, camera and font. Use the existing simulator sign-in.</p>
+      <details onToggle={event => setShowSimulatorSettings(event.currentTarget.open)}>
+        <summary>Simulator settings</summary>
+        {showSimulatorSettings && <iframe className={styles.simulatorSettings} key={savedSimulatorId}
+          src={`${simulatorOrDefault(savedSimulatorId).url}/ailime`} title="Simulator settings"
+          referrerPolicy="strict-origin-when-cross-origin" />}
+      </details>
       <button disabled={busy} onClick={() => void submit('logout')}>Sign out</button>
     </> : <form onSubmit={event => { event.preventDefault(); void submit('login') }}><label htmlFor="admin-password">Password</label><input id="admin-password" type="password" autoComplete="current-password" required disabled={busy} maxLength={256} value={password} onChange={event => setPassword(event.target.value)} /><button disabled={busy}>{busy ? 'Please wait…' : 'Sign in'}</button></form>}
     <p role="status">{message}</p>

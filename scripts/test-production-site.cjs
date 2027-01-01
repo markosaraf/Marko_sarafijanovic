@@ -10,6 +10,11 @@ const results=[];
  const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
  const check=(name)=>{results.push(name);console.log('PASS',name)};
  try {
+  if(process.env.SITE_TEST_ACCESS_URL){
+   const access=new URL(process.env.SITE_TEST_ACCESS_URL);
+   assert.equal(access.origin,new URL(base).origin);
+   await page.goto(access.href,{waitUntil:'domcontentloaded',timeout:60000}).catch(()=>{throw Error('Unable to authenticate staged deployment')});
+  }
   for(const design of ['gold','pale']){
    await page.goto(`${base}/?design=${design}`,{waitUntil:'domcontentloaded',timeout:60000});await page.waitForSelector(`[data-site-design=${design}]`);
    if(design==='gold'){assert.equal(await page.locator('html').getAttribute('lang'),'en');check('English is the default');}
@@ -42,12 +47,22 @@ const results=[];
     const chosen='fsd-cyber-sim-adliswil-real-3d';
     await page.locator('#fsd-simulator').selectOption(chosen);await page.getByRole('button',{name:'Save simulator',exact:true}).click();await page.getByRole('status').filter({hasText:'Simulator saved.'}).waitFor();
     const saved=await (await request.get(`${base}/api/ailime`)).json();assert.equal(saved.simulatorId,chosen);assert.equal(saved.enabled,original.enabled);check('Saving simulator preserves the existing counter setting');
-    await page.route('https://*.vercel.app/**',route=>route.fulfill({body:'<!doctype html><title>Simulator frame test</title>',contentType:'text/html'}));
+    await page.route('https://fsd-cyber-sim-*.vercel.app/**',route=>route.fulfill({body:'<!doctype html><title>Simulator frame test</title>',contentType:'text/html'}));
     await page.goto(`${base}/fsd?lang=en`,{waitUntil:'domcontentloaded'});const frame=page.locator('iframe');await frame.waitFor();
     const url=new URL(await frame.getAttribute('src'));assert.equal(url.hostname,`${chosen}.vercel.app`);assert.equal(url.searchParams.get('live'),'47.30903,8.53020');assert.equal(await frame.getAttribute('allowfullscreen'),'');check('/fsd uses the saved simulator, Tobelhof coordinates and full-screen permission');
+    await page.goto(`${base}/ailime?lang=en`,{waitUntil:'domcontentloaded'});await page.locator('details summary').click();await page.locator('details iframe').waitFor();assert.equal(await page.locator('details iframe').getAttribute('src'),`https://${chosen}.vercel.app/ailime`);check('Existing simulator controls are available inside /ailime');
     await post({action:'toggle',enabled:!original.enabled});assert.equal((await (await request.get(`${base}/api/ailime`)).json()).simulatorId,chosen);check('Counter toggle preserves simulator selection');
    } finally {await post({action:'simulator',simulatorId:original.simulatorId});await post({action:'toggle',enabled:original.enabled});await post({action:'logout'});}
    assert.equal((await request.get(`${base}/api/ailime`)).status(),401);check('Sign-out invalidates the session');
+  } else {
+   assert.equal(await page.evaluate(async()=> (await fetch('/api/ailime',{cache:'no-store'})).status),401);check('Published admin requires sign-in');
+   await page.route('https://fsd-cyber-sim-*.vercel.app/**',route=>route.fulfill({body:'<!doctype html><title>Simulator frame test</title>',contentType:'text/html'}));
+   await page.goto(`${base}/fsd?lang=fr`,{waitUntil:'domcontentloaded'});
+   const frame=page.locator('iframe');await frame.waitFor();
+   const url=new URL(await frame.getAttribute('src'));
+   assert.equal(url.hostname,'fsd-cyber-sim-worldwide-real-3d.vercel.app');
+   assert.equal(url.searchParams.get('live'),'47.30903,8.53020');
+   await page.getByRole('link',{name:'Notes de version',exact:true}).waitFor();check('Published /fsd reads production settings and translates its toolbar');
   }
   assert.deepEqual(errors,[]);check('No browser runtime errors');
  } finally {await browser.close();mkdirSync('test-results',{recursive:true});writeFileSync('test-results/production-site-checks.json',JSON.stringify({base,passed:results,date:new Date().toISOString()},null,2));}

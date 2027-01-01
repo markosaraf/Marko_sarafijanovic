@@ -1348,5 +1348,17 @@
     "Zurich · monde Little Zurich et transports publics selon horaires",
     "Zurigo · mondo Little Zurich e trasporti pubblici con orari",
     "Cirih · Little Zurich i javni prevoz po redu vožnje"
+  ],
+  "Start location:": [
+    "Startort:",
+    "Lieu de départ :",
+    "Luogo di partenza:",
+    "Početna lokacija:"
+  ],
+  "Simulator saved. Visitors opening /fsd will load this version.": [
+    "Simulator gespeichert. Unter /fsd wird diese Version geladen.",
+    "Simulateur enregistré. Les visiteurs de /fsd chargeront cette version.",
+    "Simulatore salvato. Chi apre /fsd caricherà questa versione.",
+    "Simulator je sačuvan. Posetioci stranice /fsd učitaće ovu verziju."
   ]
 }
