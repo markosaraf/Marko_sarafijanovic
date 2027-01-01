@@ -16,8 +16,12 @@ const {chromium}=require('playwright'),fs=require('fs'),assert=require('node:ass
   await frame.waitForFunction(()=>fsdEngine.getState().place.loaded&&!fsdEngine.getState().place.loading&&fsdEngine.getState().parked,null,{timeout:300000});
   await frame.locator('.ride').waitFor();
   const state=await frame.evaluate(()=>fsdEngine.getState());
+  const car=await frame.evaluate(()=>fsdEngine.geo()?.car);
+  assert.ok(car,'Simulator must report its geographic position');
+  const distance=Math.hypot((car[1]-47.30903)*111320,(car[0]-8.53020)*111320*Math.cos(47.30903*Math.PI/180));
+  assert.ok(distance<150,'Initial car must be at Tobelhof Adliswil: '+Math.round(distance)+'m away');
   assert.equal(state.world,'osm');assert.equal(state.car,'cab');assert.equal(state.parked,true);assert.equal(state.speedKmh,0);assert.deepEqual(errors,[]);
-  const proof={passed:true,base,iframe:frame.url(),state,errors,date:new Date().toISOString()};
+  const proof={passed:true,base,iframe:frame.url(),state,position:car,distanceFromTobelhofMeters:distance,errors,date:new Date().toISOString()};
   fs.writeFileSync('test-results/website-live-frame.json',JSON.stringify(proof,null,2));
   console.log(JSON.stringify({passed:true,base,place:state.place,car:state.car,parked:state.parked,errors}));
   await page.screenshot({path:'test-results/website-live-frame.png'});
