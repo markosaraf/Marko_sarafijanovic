@@ -1,0 +1,92 @@
+[
+  {
+    "id": "fsd-cyber-sim-adliswil-real-3d",
+    "name": "Adliswil · realistic rendering",
+    "url": "https://fsd-cyber-sim-adliswil-real-3d.vercel.app"
+  },
+  {
+    "id": "fsd-cyber-sim-adliswil-3d",
+    "name": "Adliswil / Swiss FSD area · 3D terrain",
+    "url": "https://fsd-cyber-sim-adliswil-3d.vercel.app"
+  },
+  {
+    "id": "fsd-cyber-sim-adliswil-city-05m",
+    "name": "Adliswil City · native 0.5 m elevation grid",
+    "url": "https://fsd-cyber-sim-adliswil-city-05m.vercel.app"
+  },
+  {
+    "id": "fsd-cyber-sim-adliswil-city-1m",
+    "name": "Adliswil City · 1 m elevation grid and 3D buildings",
+    "url": "https://fsd-cyber-sim-adliswil-city-1m.vercel.app"
+  },
+  {
+    "id": "fsd-cyber-sim-adliswil-city-3d",
+    "name": "Adliswil City · 2 m elevation grid and 3D buildings",
+    "url": "https://fsd-cyber-sim-adliswil-city-3d.vercel.app"
+  },
+  {
+    "id": "fsd-cyber-sim-adliswil-city-4m",
+    "name": "Adliswil City · 4 m elevation grid and 3D buildings",
+    "url": "https://fsd-cyber-sim-adliswil-city-4m.vercel.app"
+  },
+  {
+    "id": "fsd-cyber-sim-adliswil-hybrid-3d",
+    "name": "Adliswil Hybrid · topographic 3D roads and façades without satellite imagery",
+    "url": "https://fsd-cyber-sim-adliswil-hybrid-3d.vercel.app"
+  },
+  {
+    "id": "fsd-cyber-sim-adliswil-streets-3d",
+    "name": "Adliswil Streets 3D · Real 3D with parking and pavements",
+    "url": "https://fsd-cyber-sim-adliswil-streets-3d.vercel.app"
+  },
+  {
+    "id": "fsd-cyber-sim-switzerland-3d",
+    "name": "All Switzerland · 3D terrain",
+    "url": "https://fsd-cyber-sim-switzerland-3d.vercel.app"
+  },
+  {
+    "id": "fsd-cyber-sim-switzerland-city-3d",
+    "name": "All Switzerland · 3D buildings",
+    "url": "https://fsd-cyber-sim-switzerland-city-3d.vercel.app"
+  },
+  {
+    "id": "fsd-cyber-sim-switzerland-cubes-1m",
+    "name": "Switzerland · 1 m cube terrain, standard view distance",
+    "url": "https://fsd-cyber-sim-switzerland-cubes-1m.vercel.app"
+  },
+  {
+    "id": "fsd-cyber-sim-switzerland-cubes-panorama-1m",
+    "name": "Panorama Cubes · Switzerland · 1 m cube terrain and distant views",
+    "url": "https://fsd-cyber-sim-switzerland-cubes-pan.vercel.app"
+  },
+  {
+    "id": "fsd-cyber-sim-switzerland-panorama-1m",
+    "name": "Panorama · Switzerland · 1 m elevation grid and distant views",
+    "url": "https://fsd-cyber-sim-switzerland-panorama.vercel.app"
+  },
+  {
+    "id": "fsd-cyber-sim-switzerland-real-3d",
+    "name": "All Switzerland · realistic rendering",
+    "url": "https://fsd-cyber-sim-switzerland-real-3d.vercel.app"
+  },
+  {
+    "id": "fsd-cyber-sim-worldwide-3d",
+    "name": "Worldwide · 3D terrain",
+    "url": "https://fsd-cyber-sim-worldwide-3d.vercel.app"
+  },
+  {
+    "id": "fsd-cyber-sim-worldwide-city-3d",
+    "name": "Worldwide · 3D buildings",
+    "url": "https://fsd-cyber-sim-worldwide-city-3d.vercel.app"
+  },
+  {
+    "id": "fsd-cyber-sim-worldwide-real-3d",
+    "name": "Worldwide · realistic rendering",
+    "url": "https://fsd-cyber-sim-worldwide-real-3d.vercel.app"
+  },
+  {
+    "id": "fsd-cyber-sim-little-zurich",
+    "name": "Zurich · Little Zurich world and scheduled public transport",
+    "url": "https://fsd-cyber-sim-little-zurich.vercel.app"
+  }
+]

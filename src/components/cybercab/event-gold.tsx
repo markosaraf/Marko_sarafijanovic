@@ -1,10 +1,13 @@
+'use client'
+
+import { Localized } from '@/components/language'
 import Gallery from './gallery'
 import typography from './typography.module.css'
 import Link from 'next/link'
 import { ArrowLeft, ArrowUpRight, CalendarDays, MapPin } from 'lucide-react'
 
 export default function CybercabPage() {
-  return (
+  return <Localized>{(
     <main className={`${typography.text} gold-event min-h-screen bg-[#111111] text-[#f7f3e9] selection:bg-[#DCA842] selection:text-[#111111]`}>
       <div className="mx-auto max-w-6xl px-6 py-5 md:px-10">
         <nav className="event-corner-nav flex items-center justify-between gap-4 text-sm">
@@ -49,5 +52,5 @@ export default function CybercabPage() {
         </footer>
       </div>
     </main>
-  )
+  )}</Localized>
 }

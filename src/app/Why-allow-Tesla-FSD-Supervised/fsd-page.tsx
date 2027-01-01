@@ -1,5 +1,7 @@
 'use client'
 
+import { Localized } from '@/components/language'
+
 import { useState, useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { Tweet } from 'react-tweet'
@@ -44,7 +46,7 @@ function TweetCard({
     }
   }, [isScrollTarget]);
 
-  return (
+  return <Localized>{(
     <motion.div
       ref={scrollTargetRef}
       initial={{ opacity: 0, y: 20 }}
@@ -196,7 +198,7 @@ function TweetCard({
         )}
       </div>
     </motion.div>
-  );
+  )}</Localized>;
 }
 
 export default function FSDPage() {
@@ -224,7 +226,7 @@ export default function FSDPage() {
     }
   };
 
-  return (
+  return <Localized>{(
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100">
       {/* Background blur effect */}
       <div className="fixed inset-0 pointer-events-none z-0">
@@ -450,5 +452,5 @@ export default function FSDPage() {
         </div>
       </footer>
     </div>
-  );
+  )}</Localized>;
 }
