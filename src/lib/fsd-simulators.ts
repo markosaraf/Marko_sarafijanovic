@@ -17,6 +17,7 @@ export function simulatorLaunchUrl(id: unknown) {
   const simulator = simulatorOrDefault(id)
   const url = new URL(simulator.url)
   const start = simulatorStart(simulator.id)
+  url.searchParams.set('ui', 'ride')
   url.searchParams.set('start', start.id)
   url.searchParams.set('live', start.coordinates)
   return url.href

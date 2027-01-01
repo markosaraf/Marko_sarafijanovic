@@ -61,6 +61,7 @@ const results=[];
    const frame=page.locator('iframe');await frame.waitFor();
    const url=new URL(await frame.getAttribute('src'));
    assert.equal(url.hostname,'fsd-cyber-sim-worldwide-real-3d.vercel.app');
+   assert.equal(url.searchParams.get('ui'),'ride');
    assert.equal(url.searchParams.get('live'),'47.30903,8.53020');
    await page.getByRole('link',{name:'Notes de version',exact:true}).waitFor();check('Published /fsd reads production settings and translates its toolbar');
   }
