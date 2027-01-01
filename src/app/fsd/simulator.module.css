@@ -1,0 +1,6 @@
+.page{height:calc(100dvh - 44px);display:flex;flex-direction:column;overflow:hidden}
+.toolbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:8px max(12px,env(safe-area-inset-left));font-size:13px;flex:none}
+.toolbar span{margin-right:auto}
+.toolbar a{text-decoration:underline;text-underline-offset:3px}
+.simulator{width:100%;flex:1;min-height:0;border:0;display:block}
+@media(max-width:480px){.toolbar{gap:8px 12px;font-size:12px}.toolbar span{display:none}}

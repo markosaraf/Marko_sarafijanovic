@@ -4,6 +4,7 @@ import "./globals.css";
 import "./cyber-font.css";
 import { Analytics } from "@vercel/analytics/react";
 import { Toaster } from "@/components/ui/toaster";
+import { LanguageProvider, LanguageSwitcher } from '@/components/language';
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,6 +20,7 @@ const geistMono = Geist_Mono({
 const SITE_URL = "https://marko-sarafijanovic.com";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   // ADDED: Canonical URL to prevent duplicate content issues
   alternates: {
     canonical: SITE_URL,
@@ -72,8 +74,11 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
       >
-        {children}
-        <Toaster />
+        <LanguageProvider>
+          <LanguageSwitcher />
+          <div style={{ position: 'relative' }}>{children}</div>
+          <Toaster />
+        </LanguageProvider>
         <Analytics />
       </body>
     </html>

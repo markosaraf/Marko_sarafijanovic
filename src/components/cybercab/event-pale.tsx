@@ -1,3 +1,6 @@
+'use client'
+
+import { Localized } from '@/components/language'
 import Gallery from './gallery'
 import typography from './typography.module.css'
 import Link from 'next/link'
@@ -5,7 +8,7 @@ import { ArrowLeft, ArrowUpRight, CalendarDays, MapPin, ChevronRight } from 'luc
 
 
 export default function RobotaxiPreview() {
-  return (
+  return <Localized>{(
     <main className={`${typography.text} robotaxi-comparison`}>
       <style>{`
         .robotaxi-comparison {min-height:100vh;background:#e5e5e7;color:#171819;padding:20px 24px;}
@@ -76,5 +79,5 @@ export default function RobotaxiPreview() {
         <footer className="robotaxi-footer"><span>Cybercab @ Auto Zürich</span><span>Marko Sarafijanovic</span></footer>
       </div>
     </main>
-  )
+  )}</Localized>
 }

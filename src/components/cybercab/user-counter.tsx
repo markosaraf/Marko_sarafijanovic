@@ -1,4 +1,6 @@
 'use client'
+
+import { Localized } from '@/components/language'
 import { useEffect, useState } from 'react'
 import styles from './project-cards.module.css'
 export function UserCounter() {
@@ -18,5 +20,5 @@ export function UserCounter() {
     window.addEventListener('focus', onFocus)
     return () => { controller.abort(); clearInterval(interval); window.removeEventListener('focus', onFocus) }
   }, [])
-  return total === null ? null : <span className={styles.userCounter}>Users: {total.toLocaleString('en-US')}</span>
+  return <Localized>{total === null ? null : <span className={styles.userCounter}>Users: {total.toLocaleString('en-US')}</span>}</Localized>
 }

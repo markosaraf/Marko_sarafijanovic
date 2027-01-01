@@ -1,5 +1,7 @@
 'use client'
 
+import { Localized, useLanguage } from '@/components/language'
+
 import { useState, useEffect } from 'react'
 import CybercabVehicleIcon from './vehicle-icon'
 import { QuizletGravityCard, SwarmInterestCard } from './project-cards'
@@ -155,6 +157,7 @@ const interests = [
 ]
 
 export default function Home() {
+  const { t } = useLanguage()
   const currentYear = new Date().getFullYear()
   const [isLoading, setIsLoading] = useState(true)
   const [showContent, setShowContent] = useState(false)
@@ -181,8 +184,8 @@ export default function Home() {
     
     navigator.clipboard.writeText(email).then(() => {
       toast({
-        title: 'Email copied!',
-        description: `${email} has been copied to your clipboard.`,
+        title: t('Email copied!'),
+        description: t('{email} has been copied to your clipboard.', { email }),
         duration: 3000,
       })
     }).catch(() => {
@@ -197,14 +200,14 @@ export default function Home() {
       try {
         document.execCommand('copy')
         toast({
-          title: 'Email copied!',
-          description: `${email} has been copied to your clipboard.`,
+          title: t('Email copied!'),
+          description: t('{email} has been copied to your clipboard.', { email }),
           duration: 3000,
         })
       } catch {
         toast({
-          title: 'Could not copy email',
-          description: `Please manually copy: ${email}`,
+          title: t('Could not copy email'),
+          description: t('Please manually copy: {email}', { email }),
           duration: 5000,
         })
       }
@@ -213,7 +216,7 @@ export default function Home() {
     })
   }
 
-  return (
+  return <Localized>{(
     <>
       {/* JSON-LD Structured Data for SEO */}
       <script
@@ -629,5 +632,5 @@ export default function Home() {
       </main>
       </div>
     </>
-  )
+  )}</Localized>
 }

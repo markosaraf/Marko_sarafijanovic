@@ -1,4 +1,6 @@
 'use client'
+
+import { Localized, useLanguage } from '@/components/language'
 import { useState, useRef, useEffect } from 'react'
 import { photoAssets } from './photos'
 const baseAssets = [
@@ -29,6 +31,7 @@ const lightAssets: Record<string,string> = {
  'tips_arrival_lights_cybercab.png':'tips_arrival_lights_cybercab_light.png',
 }
 export default function Gallery({ pale = false, photos = false }: { pale?: boolean; photos?: boolean }) {
+ const { t } = useLanguage()
  const assetPath = photos ? '/cybercab/photos/' : '/cybercab/artwork/'
  const heading = photos ? 'Cybercab photo dump' : 'Cybercab, every angle.'
  const assets = photos ? photoAssets : baseAssets.map(([file,label],i)=>[i===0 && !pale?'refer_details_background_duo_landscape.jpg':pale?(lightAssets[file] || file):file,label])
@@ -66,7 +69,7 @@ export default function Gallery({ pale = false, photos = false }: { pale?: boole
    animation.current=requestAnimationFrame(frame)
  }
 
- return <section className="cybercab-gallery" data-design={pale ? 'pale' : 'gold'} style={{marginTop:24,color:pale?'#171819':'#f7f3e9'}} aria-label={photos ? "Cybercab photos by Marko Sarafijanovic" : "Robotaxi artwork collection"} aria-roledescription="carousel">
+ return <Localized>{<section className="cybercab-gallery" data-design={pale ? 'pale' : 'gold'} style={{marginTop:24,color:pale?'#171819':'#f7f3e9'}} aria-label={photos ? "Cybercab photos by Marko Sarafijanovic" : "Robotaxi artwork collection"} aria-roledescription={t('carousel')}>
  <style>{`
  .cybercab-gallery .gallery-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:12px}
  .cybercab-gallery .gallery-heading>span{white-space:nowrap;flex-shrink:0}
@@ -97,9 +100,9 @@ export default function Gallery({ pale = false, photos = false }: { pale?: boole
  `}</style>
  <div className="gallery-heading"><h2>{heading}</h2><span aria-live="polite">{String(selected+1).padStart(2,'0')} / {assets.length}</span></div>
  <div className="gallery-viewport" ref={rail} onWheel={cancelMotion} onPointerDown={cancelMotion} tabIndex={0} aria-label="Scroll sideways or use arrow keys to browse" onScroll={()=>{if(!rail.current)return;const el=rail.current;const center=el.scrollLeft+el.clientWidth/2;let closest=0;let distance=Infinity;Array.from(el.children).forEach((child,i)=>{const c=child as HTMLElement;const d=Math.abs(c.offsetLeft+c.clientWidth/2-center);if(d<distance){distance=d;closest=i}});setSelected(closest)}} onKeyDown={e=>{if(e.key==='ArrowRight'){e.preventDefault();go((targetIndex.current ?? selected)+1)}if(e.key==='ArrowLeft'){e.preventDefault();go((targetIndex.current ?? selected)-1)}}}>
- {assets.map(([file,label],i)=><figure className="gallery-slide" style={{'--angle':i<selected?'12deg':'-12deg',background:file==='CybercabHeadlights.png'?'#000000':!pale?'#DCA842':undefined,color:file==='CybercabHeadlights.png'?'#f7f3e9':undefined} as React.CSSProperties} data-active={i===selected} key={label} role="group" aria-roledescription="slide" aria-label={`${i+1} of ${assets.length}`}><img className={photos?'photo-art':file==='robotaxi-black-splatter.svg'?'contrast-art':(file.startsWith('refer_details_background') || file==='accessibility_vehicle.png')?'night-art':undefined} src={assetPath+file} srcSet={photos ? `${assetPath+file.replace('.webp','-small.webp')} 800w, ${assetPath+file} 1600w` : undefined} sizes={photos ? '(max-width:650px) 90vw, 900px' : undefined} alt={label} draggable={false} loading={i<2?'eager':'lazy'}/><figcaption style={{borderTopColor:pale?undefined:'#111111'}}><span>{label}</span><a href={assetPath+(photos ? file.replace('.webp','.jpg') : file)} target="_blank" rel="noopener noreferrer">Full size ↗</a></figcaption></figure>)}
+ {assets.map(([file,label],i)=><figure className="gallery-slide" style={{'--angle':i<selected?'12deg':'-12deg',background:file==='CybercabHeadlights.png'?'#000000':!pale?'#DCA842':undefined,color:file==='CybercabHeadlights.png'?'#f7f3e9':undefined} as React.CSSProperties} data-active={i===selected} key={label} role="group" aria-roledescription={t('slide')} aria-label={t('{current} of {total}', {current:i+1,total:assets.length})}><img className={photos?'photo-art':file==='robotaxi-black-splatter.svg'?'contrast-art':(file.startsWith('refer_details_background') || file==='accessibility_vehicle.png')?'night-art':undefined} src={assetPath+file} srcSet={photos ? `${assetPath+file.replace('.webp','-small.webp')} 800w, ${assetPath+file} 1600w` : undefined} sizes={photos ? '(max-width:650px) 90vw, 900px' : undefined} alt={label} draggable={false} loading={i<2?'eager':'lazy'}/><figcaption style={{borderTopColor:pale?undefined:'#111111'}}><span>{label}</span><a href={assetPath+(photos ? file.replace('.webp','.jpg') : file)} target="_blank" rel="noopener noreferrer">Full size ↗</a></figcaption></figure>)}
  </div>
- <div className="gallery-controls"><div className="gallery-progress">{assets.map(([,label],i)=><button key={label} aria-label={'Show '+label} aria-current={selected===i} onClick={()=>go(i)}/>)}</div><div className="gallery-arrows"><button aria-label="Previous image" disabled={selected===0} onClick={()=>go((targetIndex.current ?? selected)-1)}>←</button><button aria-label="Next image" disabled={selected===assets.length-1} onClick={()=>go((targetIndex.current ?? selected)+1)}>→</button></div></div>
+ <div className="gallery-controls"><div className="gallery-progress">{assets.map(([,label],i)=><button key={label} aria-label={t('Show {image}', { image: t(label) })} aria-current={selected===i} onClick={()=>go(i)}/>)}</div><div className="gallery-arrows"><button aria-label="Previous image" disabled={selected===0} onClick={()=>go((targetIndex.current ?? selected)-1)}>←</button><button aria-label="Next image" disabled={selected===assets.length-1} onClick={()=>go((targetIndex.current ?? selected)+1)}>→</button></div></div>
  <p className="artwork-credit">{photos ? 'Photos by Marko Sarafijanovic · Auto Zürich, 5 November 2026' : 'Tesla Robotaxi app artwork'}</p>
- </section>
+ </section>}</Localized>
 }

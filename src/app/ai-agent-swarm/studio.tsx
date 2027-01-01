@@ -1,5 +1,7 @@
 'use client'
 
+import { Localized, useLanguage } from '@/components/language'
+
 import { useEffect, useRef, useState } from 'react'
 import styles from './studio.module.css'
 
@@ -50,6 +52,7 @@ function makePreview(html: string, url: string, agents: number, speed: number, f
 }
 
 export default function SwarmStudio() {
+  const { t } = useLanguage()
   const [url, setUrl] = useState('https://marko-sarafijanovic.com')
   const [agents, setAgents] = useState(7)
   const [speed, setSpeed] = useState(1)
@@ -127,7 +130,16 @@ export default function SwarmStudio() {
     if (saved) { setSource(makePreview(saved.html, saved.url, agents, speed, follow)); setPaused(false); setStatus('Preparing the canvas…') }
   }
 
-  return <main ref={root} className={`${styles.studio} ${source ? styles.playing : ''} ${controlsOpen ? styles.controlsOpen : ''}`}>
+  const progress = /^(\d+) \/ (\d+) elements · (\d+) agents · ([\d.]+)×$/.exec(status)
+  const complete = /^Complete · (\d+) elements rebuilt$/.exec(status)
+  const pausedProgress = /^Paused · (\d+) \/ (\d+)$/.exec(status)
+  const preparing = /^Rebuilding (\d+) elements…$/.exec(status)
+  const statusText = progress ? t('{current} / {total} elements · {agents} agents · {speed}×', { current: progress[1], total: progress[2], agents: progress[3], speed: progress[4] })
+    : complete ? t('Complete · {total} elements rebuilt', { total: complete[1] })
+    : pausedProgress ? t('Paused · {current} / {total}', { current: pausedProgress[1], total: pausedProgress[2] })
+    : preparing ? t('Rebuilding {total} elements…', { total: preparing[1] }) : t(status)
+
+  return <Localized>{<main ref={root} className={`${styles.studio} ${source ? styles.playing : ''} ${controlsOpen ? styles.controlsOpen : ''}`}>
     <header className={styles.header}>
       <a href="/" className={styles.back}>Marko Sarafijanovic</a>
       <h1>Your sites, rebuilt by an AI agent swarm.</h1>
@@ -152,8 +164,8 @@ export default function SwarmStudio() {
       <p className={styles.note}>A visual rebuild animation. Choose 1–48 cursors and 0.05–10× speed.<br />Public pages only. Sites requiring sign-in or JavaScript may appear incomplete. The featured sites and swiss-fsd.ch use prepared snapshots.</p>
     </>}
     {source && <><button className={`${styles.toggle} ${quiet && !controlsOpen ? styles.quiet : ''}`} type="button" aria-expanded={controlsOpen} onClick={() => setControlsOpen(!controlsOpen)}>{controlsOpen ? 'Hide controls ×' : 'Controls ⚙'}</button><section className={styles.stage} aria-label="Website rebuild preview">
-      <div className={styles.status} role="status">{status}<span>Visual preview</span></div>
+      <div className={styles.status} role="status">{statusText}<span>Visual preview</span></div>
       <iframe ref={frame} title="Swarm website rebuild" sandbox="allow-scripts" referrerPolicy="no-referrer" srcDoc={source} />
     </section></>}
-  </main>
+  </main>}</Localized>
 }
